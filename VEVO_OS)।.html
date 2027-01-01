@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VEVO_RASEL OS</title>
+  <style>
+    :root {
+      --bg: #05070c;
+      --bg-grad: radial-gradient(circle at 20% 0%, rgba(56,189,248,.22), transparent 42%),
+                 radial-gradient(circle at 82% 10%, rgba(16,185,129,.18), transparent 40%),
+                 #05070c;
+      --panel: rgba(20, 26, 38, 0.86);
+      --panel2: rgba(34, 44, 62, 0.90);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #2aabee;
+      --accent2: #10b981;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --font-scale: 1;
+      --radius: 24px;
+      --bg-image: none;
+      --bg-dim: 0.35;
+      --bezel: #14161b;
+    }
+    body.day {
+      --bg: #e7eef7;
+      --bg-grad: radial-gradient(circle at 20% 0%, rgba(10,132,255,.18), transparent 45%),
+                 radial-gradient(circle at 85% 12%, rgba(48,209,88,.14), transparent 42%),
+                 #e7eef7;
+      --panel: rgba(255, 255, 255, 0.90);
+      --panel2: rgba(241, 245, 249, 0.96);
+      --border: rgba(15, 23, 42, 0.11);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #007aff;
+      --accent2: #16a34a;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+    }
+    body.tg-theme {
+      --bg: #0e1621;
+      --bg-grad: radial-gradient(circle at 20% 0%, rgba(42,171,238,.25), transparent 45%), #0e1621;
+      --panel: rgba(23, 33, 43, 0.92);
+      --panel2: rgba(36, 47, 61, 0.95);
+      --border: rgba(126, 162, 198, 0.18);
+      --text: #f5f9fc;
+      --muted: #8fa5bc;
+      --accent: #2aabee;
+      --accent2: #34d399;
+    }
+    body.amoled-theme {
+      --bg: #000000;
+      --bg-grad: radial-gradient(circle at 50% 0%, rgba(16,185,129,.16), transparent 45%), #000000;
+      --panel: rgba(12, 15, 20, 0.95);
+      --panel2: rgba(21, 27, 36, 0.97);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent2: #38bdf8;
+    }
+    body.compact td, body.compact th { padding: 5px 4px; font-size: 10.5px; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Noto Sans Bengali", "Noto Sans SC", sans-serif;
+      font-size: calc(13px * var(--font-scale));
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 10px 36px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body.has-wallpaper::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      opacity: var(--bg-dim);
+      z-index: -2;
+      pointer-events: none;
+    }
+    .iphone-frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 860px;
+      background: var(--panel);
+      border: 10px solid var(--bezel);
+      border-radius: 54px;
+      box-shadow: var(--shadow), 0 0 0 2px rgba(255,255,255,0.14), inset 0 0 0 1px rgba(255,255,255,0.08);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      position: relative;
+      overflow: hidden;
+      padding: 12px 13px 20px;
+    }
+    .dynamic-island-wrap { display: flex; justify-content: center; margin-bottom: 10px; }
+    .dynamic-island {
+      width: 136px; height: 34px; background: #000; border-radius: 999px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+      color: #e2e8f0; font-size: 10.5px; font-weight: 800; letter-spacing: 0.6px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+    }
+    .di-dot { width: 7px; height: 7px; border-radius: 999px; background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .di-cam {
+      width: 11px; height: 11px; border-radius: 999px;
+      background: radial-gradient(circle at 35% 35%, #38bdf8, #0f172a 70%);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .ios-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; margin-bottom: 11px; padding: 0 4px;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 13px; margin-bottom: 10px;
+      backdrop-filter: blur(16px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 14px; flex-shrink: 0;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .kpi { position: relative; overflow: hidden; }
+    .kpi::after { content: ""; position: absolute; inset: auto 0 0 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    label { display: block; font-size: 10.5px; color: var(--muted); margin-bottom: 3px; font-weight: 700; }
+    input, select, button, textarea {
+      width: 100%; padding: 8px 10px; border-radius: 13px;
+      border: 1px solid var(--border); background: var(--panel2); color: var(--text); outline: none; font-size: 12px;
+    }
+    button { cursor: pointer; font-weight: 800; width: auto; }
+    button.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; color: #fff; }
+    button.sec { background: rgba(148,163,184,.2); }
+    button.warn { background: rgba(245,158,11,.2); color: #f59e0b; }
+    button.bad { background: rgba(239,68,68,.18); color: #ef4444; }
+    .app-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 11px; }
+    .app-icon {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      padding: 9px 4px; border-radius: 19px; background: var(--panel); border: 1px solid var(--border);
+      cursor: pointer; text-align: center; font-weight: 700; font-size: 10px;
+      transition: transform .13s ease, box-shadow .13s ease;
+    }
+    .app-icon:active { transform: scale(0.94); }
+    .app-icon.active { border-color: var(--ic-color, var(--accent)); box-shadow: 0 0 0 2px var(--ic-color, var(--accent)); }
+    .ic-badge {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 17px; color: #fff;
+      background: var(--ic-color, var(--accent));
+      box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+    }
+    .ios-dock {
+      position: sticky; bottom: 6px; margin: 12px auto 0; width: 100%;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 28px;
+      padding: 7px 10px; display: flex; justify-content: space-around; align-items: center;
+      backdrop-filter: blur(22px); box-shadow: 0 12px 30px rgba(0,0,0,0.26);
+    }
+    .dock-btn { background: transparent; border: none; padding: 6px 10px; border-radius: 16px; font-size: 18px; display: grid; place-items: center; color: var(--text); }
+    .home-bar { width: 126px; height: 4px; border-radius: 999px; background: var(--muted); opacity: 0.55; margin: 10px auto 0; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 11px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; background: var(--panel2); border: 1px solid var(--border); }
+    .preview { margin-top: 8px; padding: 9px 11px; border-radius: 13px; background: var(--panel2); border: 1px dashed var(--border); font-size: 11.5px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 11px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 6px 4px; text-align: left; }
+    th { color: var(--muted); font-size: 9.5px; text-transform: uppercase; }
+    .badge { padding: 2px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 800; }
+    .DUE, .REJECTED { background: rgba(239,68,68,.16); color: #ef4444; }
+    .CREDIT, .PENDING { background: rgba(245,158,11,.18); color: #d97706; }
+    .SETTLED, .APPROVED { background: rgba(16,185,129,.18); color: #059669; }
+    .VOID { background: rgba(148,163,184,.22); color: var(--muted); text-decoration: line-through; }
+    .switch-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 13px; background: var(--panel2); border: 1px solid var(--border); font-size: 11.5px; }
+    .switch-row input[type="checkbox"] { width: auto; transform: scale(1.12); cursor: pointer; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,.72); display: grid; place-items: center; z-index: 999; padding: 14px; }
+    .modal-card { width: 100%; max-width: 410px; }
+    .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 22px; z-index: 1000; padding: 9px 15px; border-radius: 999px; color: #fff; font-weight: 800; font-size: 11.5px; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: var(--shadow); }
+  </style>
+</head>
+<body class="tg-theme">
+  <div class="iphone-frame">
+    <div class="dynamic-island-wrap">
+      <div class="dynamic-island">
+        <span class="di-dot"></span>
+        <span>VEVO</span>
+        <span class="di-cam"></span>
+      </div>
+    </div>
+
+    <div class="ios-bar">
+      <div class="row" style="gap:5px;">
+        <span id="liveClock">--:--:--</span>
+        <span class="pill" id="sessionTimerPill">LOCKED</span>
+      </div>
+      <div class="row" style="gap:5px;">
+        <select id="langSelect" onchange="setLang(this.value)" style="width:auto;padding:3px 7px;border-radius:999px;font-size:10.5px;">
+          <option value="bn">বাংলা</option>
+          <option value="en">EN</option>
+          <option value="zh">中文</option>
+          <option value="zh-en">中文+EN</option>
+        </select>
+        <button class="sec" style="padding:3px 8px;border-radius:999px;font-size:10.5px;" onclick="cyclePreset()">UI</button>
+      </div>
+    </div>
+
+    <!-- Lock Screen -->
+    <div id="lockScreen" class="card">
+      <div class="brand" style="margin-bottom:11px;">
+        <div class="logo">VR</div>
+        <div>
+          <h2 id="lockTitle" style="margin:0;font-size:16px;">Admin Login</h2>
+          <div id="lockDesc" class="muted">Admin Gmail required for Admin/Editor</div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-bottom:9px;">
+        <button class="app-icon active" style="--ic-color:#2563eb;padding:8px;" id="roleAdminBtn" onclick="setLoginRole('admin')" data-i18n="adminLogin">🛡️ Admin Login</button>
+        <button class="app-icon" style="--ic-color:#0d9488;padding:8px;" id="roleViewerBtn" onclick="setLoginRole('viewer')" data-i18n="viewerPinLogin">👁️ Viewer PIN</button>
+      </div>
+
+      <div id="adminLoginBox">
+        <label data-i18n="adminGmail">Admin Gmail (Required)</label>
+        <input id="adminEmailInput" type="email" placeholder="banglarpagolbot@gmail.com" style="margin-bottom:7px;" />
+        <label data-i18n="adminPass">Admin Password</label>
+        <input id="lockPass" type="password" placeholder="••••" style="margin-bottom:7px;" onkeydown="if(event.key==='Enter')unlockOrSetupAdmin()" />
+        <div class="grid" style="margin-bottom:9px;">
+          <div>
+            <label data-i18n="autoLock">Auto-Lock</label>
+            <select id="loginLockMins">
+              <option value="0">Never</option><option value="5">5m</option><option value="15" selected>15m</option><option value="30">30m</option><option value="60">60m</option>
+            </select>
+          </div>
+          <div class="switch-row" style="margin-top:15px;">
+            <span style="font-size:10.5px;font-weight:700;" data-i18n="stayLoggedIn">Stay In</span>
+            <input type="checkbox" id="stayLoggedIn" checked />
+          </div>
+        </div>
+        <button class="primary" style="width:100%;" onclick="unlockOrSetupAdmin()" data-i18n="enterAdminApp">Enter Admin App</button>
+      </div>
+
+      <div id="viewerLoginBox" class="hidden">
+        <div class="muted" style="margin-bottom:7px;" data-i18n="viewerNoGmail">Viewer login needs NO Gmail.</div>
+        <label data-i18n="viewerCode">Viewer Code</label>
+        <input id="viewerCodeInput" type="text" placeholder="VR-VIEW-01" style="margin-bottom:7px;" />
+        <label data-i18n="viewerPin">Viewer PIN</label>
+        <input id="viewerPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="1234" style="margin-bottom:9px;" onkeydown="if(event.key==='Enter')loginViewer()" />
+        <button class="primary" style="width:100%;" onclick="loginViewer()" data-i18n="unlockViewer">Unlock Viewer</button>
+      </div>
+      <div id="lockErr" class="muted" style="color:#ef4444;margin-top:7px;"></div>
+    </div>
+
+    <!-- Main OS -->
+    <div id="app" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <div class="brand">
+            <div class="logo">VR</div>
+            <div>
+              <h2 style="margin:0;font-size:14.5px;" data-i18n="appTitle">VEVO_RASEL</h2>
+              <div class="muted" id="identityMeta">CLOUD_banglarpagolbot@gmail.com</div>
+            </div>
+          </div>
+          <button class="warn" style="padding:6px 10px;font-size:10.5px;" onclick="logoutApp()" data-i18n="logout">Logout</button>
+        </div>
+        <div class="row" style="margin-top:7px;">
+          <span class="pill" id="roleBadge">ROLE: ADMIN</span>
+          <span class="pill" id="storageBadge">CLOUD_</span>
+          <span class="pill" id="reqCountBadge">REQ: 0</span>
+        </div>
+      </div>
+
+      <div class="app-grid" id="appLauncher">
+        <div class="app-icon active" data-tab="dash" style="--ic-color:#2563eb;" onclick="showTab('dash', this)"><div class="ic-badge">📊</div><span data-i18n="tabDash">Dash</span></div>
+        <div class="app-icon" data-tab="ledger" style="--ic-color:#059669;" onclick="showTab('ledger', this)"><div class="ic-badge">💳</div><span data-i18n="tabLedger">Ledger</span></div>
+        <div class="app-icon" data-tab="parties" style="--ic-color:#7c3aed;" onclick="showTab('parties', this)"><div class="ic-badge">👥</div><span data-i18n="tabParties">Parties</span></div>
+        <div class="app-icon" data-tab="requests" style="--ic-color:#d97706;" onclick="showTab('requests', this)"><div class="ic-badge">📩</div><span data-i18n="tabRequests">Requests</span></div>
+        <div class="app-icon" data-tab="team" style="--ic-color:#e11d48;" onclick="showTab('team', this)"><div class="ic-badge">🎛️</div><span data-i18n="tabTeam">Controls</span></div>
+        <div class="app-icon" data-tab="sync" style="--ic-color:#0284c7;" onclick="showTab('sync', this)"><div class="ic-badge">☁️</div><span data-i18n="tabSync">Cloud</span></div>
+        <div class="app-icon" data-tab="settings" style="--ic-color:#475569;" onclick="showTab('settings', this)"><div class="ic-badge">⚙️</div><span data-i18n="tabSettings">VEVO UI</span></div>
+        <div class="app-icon" data-tab="audit" style="--ic-color:#0d9488;" onclick="showTab('audit', this)"><div class="ic-badge">🧾</div><span data-i18n="tabAudit">Audit</span></div>
+      </div>
+
+      <section id="tab-dash">
+        <div class="kpis" id="kpiGrid">
+          <div class="card kpi"><div class="muted" data-i18n="kpiUsdt">Total USDT</div><div id="kpiUsdt" style="font-size:19px;font-weight:900;margin-top:3px;">0.00</div></div>
+          <div class="card kpi"><div class="muted" data-i18n="kpiBdt">Total BDT</div><div id="kpiBdt" style="font-size:19px;font-weight:900;margin-top:3px;">৳0.00</div></div>
+          <div class="card kpi"><div class="muted" data-i18n="kpiPaid">Paid</div><div id="kpiPaid" style="font-size:19px;font-weight:900;margin-top:3px;color:var(--accent2);">৳0.00</div></div>
+          <div class="card kpi"><div class="muted" data-i18n="kpiDue">DUE</div><div id="kpiDue" style="font-size:19px;font-weight:900;margin-top:3px;color:#ef4444;">৳0.00</div></div>
+        </div>
+      </section>
+
+      <section id="tab-ledger" class="hidden">
+        <div class="card writer-only">
+          <h3 style="margin:0 0 8px;font-size:13.5px;" data-i18n="addEntry">Add Ledger Entry</h3>
+          <div class="grid">
+            <div><label data-i18n="date">Date</label><input id="txDate" type="date" /></div>
+            <div><label data-i18n="party">Party</label><input id="txParty" placeholder="Alex" /></div>
+            <div><label data-i18n="type">Type</label><select id="txType"><option>Payment</option><option>Settlement</option><option>Advance</option></select></div>
+            <div><label data-i18n="mode">Mode</label><select id="txMode" onchange="renderPreview()"><option value="U">U: USDT → BDT</option><option value="B">B: BDT → USDT</option></select></div>
+            <div><label data-i18n="amount">Amount</label><input id="txAmt" type="number" step="0.01" value="100.00" oninput="renderPreview()" /></div>
+            <div><label data-i18n="rate">Rate</label><input id="txRate" type="number" step="0.01" value="122.00" oninput="renderPreview()" /></div>
+            <div><label data-i18n="paid">Paid</label><input id="txPaid" type="number" step="0.01" value="0.00" oninput="renderPreview()" /></div>
+            <div><label data-i18n="note">Note</label><input id="txNote" placeholder="Ref" /></div>
+          </div>
+          <div id="txPreview" class="preview"></div>
+          <div class="row" style="margin-top:8px;">
+            <button class="primary" onclick="requestSaveTx(false)" data-i18n="saveEntry">+ Save</button>
+            <button class="warn" onclick="requestSaveTx(true)" data-i18n="multiSaveCmd">Multi-Save</button>
+          </div>
+        </div>
+
+        <div class="card viewer-only hidden">
+          <div class="row" style="justify-content:space-between;">
+            <div class="muted" data-i18n="viewerModeDesc">No Gmail needed. Send edit or Editor requests.</div>
+            <div class="row">
+              <button class="primary" onclick="openRequestModal(null)" data-i18n="reqNewEntry">+ Request</button>
+              <button class="warn" onclick="openEditorRoleModal()" data-i18n="reqEditorRole">Editor Role</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+            <h3 style="margin:0;font-size:13.5px;"><span data-i18n="journal">Ledger</span> (<span id="txCount">0</span>)</h3>
+            <div class="row">
+              <input id="searchBox" placeholder="Search..." oninput="renderTables()" style="width:100px;" />
+              <select id="statusFilter" onchange="renderTables()" style="width:88px;">
+                <option value="ALL">ALL</option><option value="DUE">DUE</option><option value="CREDIT">CREDIT</option><option value="SETTLED">SETTLED</option><option value="VOID">VOID</option>
+              </select>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr id="txHead">
+                  <th data-col="date">Date</th><th data-col="party">Party</th><th data-col="rate">Rate</th>
+                  <th data-col="usdt">USDT</th><th data-col="bdt">BDT</th><th data-col="net">Net</th>
+                  <th data-col="note">Note</th><th data-col="status">Status</th><th data-col="action">Act</th>
+                </tr>
+              </thead>
+              <tbody id="txBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-parties" class="hidden">
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:13.5px;" data-i18n="tabParties">Parties</h3>
+          <div style="overflow-x:auto;"><table><thead><tr><th>Party</th><th>N</th><th>USDT</th><th>BDT</th><th>Net</th></tr></thead><tbody id="partyBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="tab-requests" class="hidden">
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+            <h3 style="margin:0;font-size:13.5px;" data-i18n="reqTitle">Requests</h3>
+            <div class="row viewer-only hidden">
+              <button class="primary" onclick="openRequestModal(null)" data-i18n="reqNewEntry">+ Req</button>
+              <button class="warn" onclick="openEditorRoleModal()" data-i18n="reqEditorRole">Role</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;"><table><thead><tr><th>User</th><th>Type</th><th>Details</th><th>Status</th><th>Act</th></tr></thead><tbody id="reqBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="tab-team" class="hidden">
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:13.5px;">Add Editor (Gmail Required)</h3>
+          <div class="grid" style="margin-bottom:8px;">
+            <div><label>Name</label><input id="eName" placeholder="Manager" /></div>
+            <div><label>Gmail</label><input id="eGmail" type="email" placeholder="editor@gmail.com" /></div>
+            <div><label>Password</label><input id="ePass" type="password" placeholder="Min 4" /></div>
+          </div>
+          <button class="primary" onclick="createEditor()">+ Add Editor</button>
+          <div style="overflow-x:auto;margin-top:8px;"><table><thead><tr><th>Name</th><th>Gmail</th><th>Act</th></tr></thead><tbody id="editorBody"></tbody></table></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:13.5px;">Add Viewer (NO Gmail Needed)</h3>
+          <div class="grid" style="margin-bottom:8px;">
+            <div><label>Name</label><input id="vName" placeholder="Partner" /></div>
+            <div><label>Code</label><input id="vCode" placeholder="VR-VIEW-01" /></div>
+            <div><label>PIN (4-8)</label><input id="vPin" type="password" inputmode="numeric" maxlength="8" placeholder="1234" /></div>
+            <div><label>Filter</label><input id="vPartyFilter" placeholder="Optional" /></div>
+          </div>
+          <div class="grid" style="margin-bottom:8px;">
+            <div class="switch-row"><span>KPI</span><input type="checkbox" id="vShowKpi" checked /></div>
+            <div class="switch-row"><span>Parties</span><input type="checkbox" id="vShowParties" checked /></div>
+            <div class="switch-row"><span>Rate</span><input type="checkbox" id="vShowRate" checked /></div>
+            <div class="switch-row"><span>Note</span><input type="checkbox" id="vShowNote" /></div>
+            <div class="switch-row"><span>Audit</span><input type="checkbox" id="vShowAudit" /></div>
+            <div class="switch-row"><span>Req</span><input type="checkbox" id="vAllowReq" checked /></div>
+            <div class="switch-row"><span>CSV</span><input type="checkbox" id="vAllowCsv" /></div>
+          </div>
+          <button class="primary" onclick="createViewer()">+ Create Viewer</button>
+          <div style="overflow-x:auto;margin-top:8px;"><table><thead><tr><th>Name</th><th>Code</th><th>PIN</th><th>Act</th></tr></thead><tbody id="viewerBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="tab-sync" class="hidden">
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:13.5px;">Apps Script Sync</h3>
+          <div class="row"><input id="cloudUrl" placeholder="Web App URL" style="flex:1;" /><button class="primary" onclick="pushCloud()">Push</button><button class="sec" onclick="pullCloud()">Pull</button></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:13.5px;">Backup &amp; Export</h3>
+          <div class="row" style="margin-bottom:7px;">
+            <input id="sharePass" type="password" placeholder="Password" style="width:110px;" />
+            <button class="primary" onclick="exportEncrypted()">.enc.json</button>
+            <button class="sec" onclick="exportJson()">JSON</button>
+            <button class="sec" onclick="exportCsv()">CSV</button>
+          </div>
+          <input type="file" id="encFile" accept=".json" onchange="importEncrypted(event)" />
+        </div>
+      </section>
+
+      <section id="tab-settings" class="hidden">
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:13.5px;">Per-App Colors &amp; Role Rules</h3>
+          <div id="appSystemList" class="grid" style="grid-template-columns:1fr;"></div>
+          <div class="row" style="margin-top:8px;"><button class="sec" onclick="resetAppSystemConfig()">Reset Icon Colors</button></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:13.5px;">VEVO UI &amp; Wallpaper</h3>
+          <div class="grid" style="margin-bottom:9px;">
+            <div><label>Theme</label><select id="uiPreset" onchange="updateAppearance()"><option value="tg-theme">Telegram</option><option value="day">Day</option><option value="night">Night</option><option value="amoled-theme">AMOLED</option></select></div>
+            <div><label>Scale</label><select id="uiScale" onchange="updateAppearance()"><option value="0.95">95%</option><option value="1" selected>100%</option><option value="1.08">108%</option></select></div>
+            <div><label>Radius</label><select id="uiRadius" onchange="updateAppearance()"><option value="16px">16px</option><option value="24px" selected>24px</option><option value="30px">30px</option></select></div>
+            <div><label>Auto-Lock</label><select id="uiLockMins" onchange="updateSessionTimerSetting()"><option value="0">Never</option><option value="5">5m</option><option value="15" selected>15m</option><option value="30">30m</option><option value="60">60m</option></select></div>
+          </div>
+          <label>Wallpaper Image (Upload or URL)</label>
+          <div class="row" style="margin-bottom:7px;">
+            <input type="file" id="wallpaperFile" accept="image/*" onchange="uploadWallpaper(event)" style="width:130px;" />
+            <input id="wallpaperUrl" placeholder="Image URL..." style="flex:1;" onchange="setWallpaperUrl(this.value)" />
+            <button class="bad" onclick="clearWallpaper()">Clear</button>
+          </div>
+          <div style="margin-bottom:9px;">
+            <label>Wallpaper Dim (<span id="dimVal">35</span>%)</label>
+            <input type="range" id="wallpaperDim" min="10" max="90" value="35" oninput="setWallpaperDim(this.value)" />
+          </div>
+          <div class="switch-row"><span>Compact Rows</span><input type="checkbox" id="uiCompact" onchange="updateAppearance()" /></div>
+        </div>
+      </section>
+
+      <section id="tab-audit" class="hidden">
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:13.5px;" data-i18n="tabAudit">Audit</h3>
+          <table><thead><tr><th>Log</th></tr></thead><tbody id="auditBody"></tbody></table>
+        </div>
+      </section>
+
+      <div class="ios-dock">
+        <button class="dock-btn" onclick="showTab('dash', document.querySelector('[data-tab=\"dash\"]'))" title="Dash">📊</button>
+        <button class="dock-btn" onclick="showTab('ledger', document.querySelector('[data-tab=\"ledger\"]'))" title="Ledger">💳</button>
+        <button class="dock-btn" onclick="showTab('requests', document.querySelector('[data-tab=\"requests\"]'))" title="Requests">📩</button>
+        <button class="dock-btn" onclick="showTab('settings', document.querySelector('[data-tab=\"settings\"]'))" title="Settings">⚙️</button>
+      </div>
+      <div class="home-bar"></div>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div id="dupModal" class="modal-backdrop hidden"><div class="card modal-card"><h3 style="margin:0 0 8px;color:#f59e0b;">Multi-Save Command</h3><div id="dupSummary" class="preview" style="margin-bottom:8px;"></div><input id="dupCmdInput" placeholder="Type SAVE_DUP_OK" style="margin-bottom:8px;" onkeydown="if(event.key==='Enter')confirmDupSave()" /><div class="row"><button class="primary" onclick="confirmDupSave()">Save</button><button class="sec" onclick="closeDupModal()">Cancel</button></div></div></div>
+  <div id="reqModal" class="modal-backdrop hidden"><div class="card modal-card"><h3 style="margin:0 0 8px;">Request Edit</h3><div class="grid" style="margin-bottom:8px;"><div><label>Party</label><input id="reqParty" /></div><div><label>Rate</label><input id="reqRate" type="number" step="0.01" /></div><div><label>USDT</label><input id="reqUsdt" type="number" step="0.01" /></div><div><label>Paid</label><input id="reqPaid" type="number" step="0.01" /></div><div><label>Status</label><select id="reqStatus"><option>DUE</option><option>CREDIT</option><option>SETTLED</option><option>VOID</option></select></div><div><label>Note</label><input id="reqNote" /></div></div><input id="reqReason" placeholder="Reason..." style="margin-bottom:8px;" /><div class="row"><button class="primary" onclick="submitEditRequest()">Send</button><button class="sec" onclick="closeReqModal()">Cancel</button></div></div></div>
+  <div id="roleReqModal" class="modal-backdrop hidden"><div class="card modal-card"><h3 style="margin:0 0 8px;">Request Editor Access</h3><input id="roleReqNote" placeholder="Reason..." style="margin-bottom:8px;" /><div class="row"><button class="primary" onclick="submitEditorRoleRequest()">Send</button><button class="sec" onclick="closeEditorRoleModal()">Cancel</button></div></div></div>
+
+<script>
+const ROOT_KEY = 'VEVO_RASEL_ROOT_V1';
+const SESSION_KEY = 'VEVO_RASEL_OS_SESSION_V1';
+const enc = new TextEncoder(), dec = new TextDecoder();
+
+const DEFAULT_APP_SYS = {
+  dash:     { color: '#2563eb', roles: ['admin','editor','viewer'] },
+  ledger:   { color: '#059669', roles: ['admin','editor','viewer'] },
+  parties:  { color: '#7c3aed', roles: ['admin','editor','viewer'] },
+  requests: { color: '#d97706', roles: ['admin','editor','viewer'] },
+  team:     { color: '#e11d48', roles: ['admin'] },
+  sync:     { color: '#0284c7', roles: ['admin'] },
+  settings: { color: '#475569', roles: ['admin','editor','viewer'] },
+  audit:    { color: '#0d9488', roles: ['admin','editor'] }
+};
+
+const I18N = {
+  bn: { adminLogin: '🛡️ অ্যাডমিন লগইন', viewerPinLogin: '👁️ ভিউয়ার পিন', adminGmail: 'অ্যাডমিন জিমেইল (বাধ্যতামূলক)', adminPass: 'অ্যাডমিন পাসওয়ার্ড', autoLock: 'অটো-লক', stayLoggedIn: 'লগইন থাকুন', enterAdminApp: 'অ্যাডমিন অ্যাপে ঢুকুন', viewerNoGmail: 'ভিউয়ার লগইনে জিমেইল লাগবে না।', viewerCode: 'ভিউয়ার কোড', viewerPin: 'ভিউয়ার পিন', unlockViewer: 'ভিউয়ার আনলক', appTitle: 'VEVO_RASEL', logout: 'লগআউট', tabDash: 'ড্যাশ', tabLedger: 'লেজার', tabParties: 'পার্টি', tabRequests: 'রিকোয়েস্ট', tabTeam: 'কন্ট্রোল', tabSync: 'ক্লাউড', tabSettings: 'VEVO UI', tabAudit: 'অডিট', kpiUsdt: 'মোট USDT', kpiBdt: 'মোট BDT', kpiPaid: 'পরিশোধ', kpiDue: 'বকেয়া', addEntry: 'নতুন লেজার এন্ট্রি', date: 'তারিখ', party: 'পার্টি', type: 'ধরন', mode: 'মোড', amount: 'পরিমাণ', rate: 'রেট', paid: 'পরিশোধ', note: 'নোট', saveEntry: '+ সেভ', multiSaveCmd: 'মাল্টি-সেভ', viewerModeDesc: 'জিমেইল লাগবে না। এডিট বা এডিটর রিকোয়েস্ট পাঠান।', reqNewEntry: '+ রিকোয়েস্ট', reqEditorRole: 'এডিটর রোল', journal: 'লেজার', reqTitle: 'রিকোয়েস্ট' },
+  en: { adminLogin: '🛡️ Admin Login', viewerPinLogin: '👁️ Viewer PIN', adminGmail: 'Admin Gmail (Required)', adminPass: 'Admin Password', autoLock: 'Auto-Lock', stayLoggedIn: 'Stay In', enterAdminApp: 'Enter Admin App', viewerNoGmail: 'Viewer login needs NO Gmail.', viewerCode: 'Viewer Code', viewerPin: 'Viewer PIN', unlockViewer: 'Unlock Viewer', appTitle: 'VEVO_RASEL', logout: 'Logout', tabDash: 'Dash', tabLedger: 'Ledger', tabParties: 'Parties', tabRequests: 'Requests', tabTeam: 'Controls', tabSync: 'Cloud', tabSettings: 'VEVO UI', tabAudit: 'Audit', kpiUsdt: 'Total USDT', kpiBdt: 'Total BDT', kpiPaid: 'Paid', kpiDue: 'DUE', addEntry: 'Add Ledger Entry', date: 'Date', party: 'Party', type: 'Type', mode: 'Mode', amount: 'Amount', rate: 'Rate', paid: 'Paid', note: 'Note', saveEntry: '+ Save', multiSaveCmd: 'Multi-Save', viewerModeDesc: 'No Gmail needed. Send edit or Editor requests.', reqNewEntry: '+ Request', reqEditorRole: 'Editor Role', journal: 'Ledger', reqTitle: 'Requests' },
+  zh: { adminLogin: '🛡️ 管理员登录', viewerPinLogin: '👁️ 访客 PIN', adminGmail: '管理员 Gmail（必填）', adminPass: '管理员密码', autoLock: '自动锁定', stayLoggedIn: '保持登录', enterAdminApp: '进入管理应用', viewerNoGmail: '访客登录无需 Gmail。', viewerCode: '访客代码', viewerPin: '访客 PIN', unlockViewer: '解锁访客', appTitle: 'VEVO_RASEL', logout: '退出', tabDash: '仪表盘', tabLedger: '账本', tabParties: '客户', tabRequests: '请求', tabTeam: '控制', tabSync: '云端', tabSettings: 'VEVO 界面', tabAudit: '审计', kpiUsdt: '总 USDT', kpiBdt: '总 BDT', kpiPaid: '已付', kpiDue: '欠款', addEntry: '添加账本记录', date: '日期', party: '客户', type: '类型', mode: '模式', amount: '金额', rate: '汇率', paid: '已付', note: '备注', saveEntry: '+ 保存', multiSaveCmd: '多次保存', viewerModeDesc: '无需 Gmail。可提交修改或编辑请求。', reqNewEntry: '+ 请求', reqEditorRole: '编辑权限', journal: '账本', reqTitle: '请求' },
+  'zh-en': { adminLogin: '🛡️ Admin 管理员', viewerPinLogin: '👁️ Viewer 访客', adminGmail: 'Admin Gmail (必填)', adminPass: 'Admin 密码', autoLock: 'Auto-Lock 自动锁', stayLoggedIn: 'Stay 保持', enterAdminApp: 'Enter 进入', viewerNoGmail: 'Viewer 无需 Gmail.', viewerCode: 'Code 代码', viewerPin: 'PIN 密码', unlockViewer: 'Unlock 解锁', appTitle: 'VEVO_RASEL', logout: 'Logout 退出', tabDash: 'Dash 仪表', tabLedger: 'Ledger 账本', tabParties: 'Parties 客户', tabRequests: 'Req 请求', tabTeam: 'Controls 控制', tabSync: 'Cloud 云端', tabSettings: 'VEVO UI', tabAudit: 'Audit 审计', kpiUsdt: 'Total USDT', kpiBdt: 'Total BDT', kpiPaid: 'Paid 已付', kpiDue: 'DUE 欠款', addEntry: 'Add Ledger 记账', date: 'Date 日期', party: 'Party 客户', type: 'Type 类型', mode: 'Mode 模式', amount: 'Amount 金额', rate: 'Rate 汇率', paid: 'Paid 已付', note: 'Note 备注', saveEntry: '+ Save 保存', multiSaveCmd: 'Multi-Save', viewerModeDesc: 'No Gmail needed. Send edit/role requests.', reqNewEntry: '+ Req 请求', reqEditorRole: 'Role 权限', journal: 'Ledger 账本', reqTitle: 'Requests 请求' }
+};
+
+const SEED_ROOT = {
+  adminEmail: 'banglarpagolbot@gmail.com',
+  passHash: 'b3282a2f2a28757b3a18ab833de16a9c54518c0b0cf493e3f0a7cf09386f326a',
+  token: '8b5dee46-30e2-4c9c-9a07-b080233c0f3f',
+  lang: 'bn',
+  autoLockMin: 15,
+  expiresAt: 0,
+  editors: [],
+  viewers: [],
+  cloudUrls: {},
+  appSys: JSON.parse(JSON.stringify(DEFAULT_APP_SYS)),
+  ui: { preset: 'tg-theme', accent: '#2aabee', accent2: '#10b981', scale: '1', radius: '24px', compact: false, wallpaper: '', wallpaperDim: 35 },
+  dataByKey: {
+    'CLOUD_banglarpagolbot@gmail.com': {
+      txs: [],
+      requests: [],
+      audits: [
+        '01/01/2027, 22:54:35 [admin] Logged out',
+        '01/01/2027, 20:29:32 [admin] Admin logged in'
+      ]
+    }
+  }
+};
+
+function loadRoot() {
+  const raw = JSON.parse(localStorage.getItem(ROOT_KEY) || 'null');
+  const root = Object.assign(structuredClone(SEED_ROOT), raw || {});
+  root.ui = Object.assign(structuredClone(SEED_ROOT.ui), root.ui || {});
+  root.appSys = Object.assign(structuredClone(DEFAULT_APP_SYS), root.appSys || {});
+  root.dataByKey = root.dataByKey || {};
+  const email = (root.adminEmail || 'banglarpagolbot@gmail.com').toLowerCase();
+  const key = 'CLOUD_' + email;
+  root.dataByKey[key] = Object.assign({ txs: [], requests: [], audits: [] }, root.dataByKey[key] || {});
+  return root;
+}
+
+let root = loadRoot();
+let currentSession = { role: null, user: null };
+let pendingTxDraft = null, editingRequestTargetId = null;
+
+const cloudKey = () => 'CLOUD_' + (root.adminEmail || 'admin@gmail.com').toLowerCase();
+const bucket = () => (root.dataByKey[cloudKey()] = Object.assign({ txs: [], requests: [], audits: [] }, root.dataByKey[cloudKey()] || {}));
+
+function nowBD() { return new Date().toLocaleString('en-GB', { timeZone: 'Asia/Dhaka' }); }
+function todayBD() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+function toast(msg) { const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
+async function sha256(str) { const buf = await crypto.subtle.digest('SHA-256', enc.encode(str)); return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join(''); }
+async function deriveKey(pass, salt) { const km = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 150000, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+function save(skip = false) { localStorage.setItem(ROOT_KEY, JSON.stringify(root)); if (!skip) renderAll(); }
+function audit(msg) {
+  const b = bucket();
+  const actor = currentSession.role === 'viewer' ? `VIEWER:${currentSession.user?.code}` : `${currentSession.role?.toUpperCase()}:${currentSession.user?.email || 'ADMIN'}`;
+  b.audits.unshift(`${nowBD()} [${actor}] ${msg}`);
+  b.audits = b.audits.slice(0, 300);
+}
+
+function applyAppSysColors() {
+  document.querySelectorAll('#appLauncher .app-icon').forEach(el => {
+    const tab = el.getAttribute('data-tab');
+    const cfg = root.appSys[tab] || DEFAULT_APP_SYS[tab];
+    if (cfg) el.style.setProperty('--ic-color', cfg.color);
+  });
+}
+function renderAppSystemList() {
+  const box = document.getElementById('appSystemList'); if (!box) return;
+  const isAdmin = currentSession.role === 'admin';
+  box.innerHTML = Object.keys(DEFAULT_APP_SYS).map(tab => {
+    const cfg = root.appSys[tab] || DEFAULT_APP_SYS[tab];
+    return `<div class="switch-row" style="gap:8px;">
+      <div style="min-width:68px;font-weight:800;">${tab.toUpperCase()}</div>
+      <input type="color" value="${cfg.color}" style="width:42px;padding:2px;height:30px;" onchange="setAppIconColor('${tab}', this.value)" />
+      <div class="row" style="gap:4px;">
+        ${['admin','editor','viewer'].map(r => `<label style="display:inline-flex;align-items:center;gap:3px;margin:0;font-size:10px;"><input type="checkbox" ${cfg.roles.includes(r)?'checked':''} ${!isAdmin?'disabled':''} onchange="toggleAppRole('${tab}','${r}',this.checked)" />${r}</label>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+function setAppIconColor(tab, color) { root.appSys[tab].color = color; save(true); applyAppSysColors(); }
+function toggleAppRole(tab, role, checked) {
+  if (currentSession.role !== 'admin') return;
+  const arr = new Set(root.appSys[tab].roles || []);
+  checked ? arr.add(role) : arr.delete(role);
+  if (tab === 'settings' && role === 'admin') arr.add('admin');
+  root.appSys[tab].roles = [...arr];
+  save(); toast(`${tab.toUpperCase()} roles updated`);
+}
+function resetAppSystemConfig() { root.appSys = structuredClone(DEFAULT_APP_SYS); save(); toast('Icon colors reset'); }
+
+function setLang(l) { root.lang = l; save(true); applyLang(); renderPreview(); }
+function applyLang() {
+  const dict = I18N[root.lang] || I18N.bn;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k]) el.textContent = dict[k]; });
+  const sel = document.getElementById('langSelect'); if (sel) sel.value = root.lang;
+}
+function applyAppearance() {
+  const u = root.ui;
+  document.body.className = u.preset === 'night' ? '' : u.preset;
+  document.body.classList.toggle('compact', !!u.compact);
+  document.body.classList.toggle('has-wallpaper', !!u.wallpaper);
+  document.documentElement.style.setProperty('--accent', u.accent);
+  document.documentElement.style.setProperty('--accent2', u.accent2);
+  document.documentElement.style.setProperty('--font-scale', u.scale);
+  document.documentElement.style.setProperty('--radius', u.radius);
+  document.documentElement.style.setProperty('--bg-dim', (u.wallpaperDim ?? 35) / 100);
+  if (u.wallpaper) document.documentElement.style.setProperty('--bg-image', `url("${u.wallpaper}")`); else document.documentElement.style.removeProperty('--bg-image');
+  if (document.getElementById('uiPreset')) document.getElementById('uiPreset').value = u.preset;
+  if (document.getElementById('uiScale')) document.getElementById('uiScale').value = u.scale;
+  if (document.getElementById('uiRadius')) document.getElementById('uiRadius').value = u.radius;
+  if (document.getElementById('uiCompact')) document.getElementById('uiCompact').checked = !!u.compact;
+  if (document.getElementById('wallpaperDim')) document.getElementById('wallpaperDim').value = u.wallpaperDim ?? 35;
+  if (document.getElementById('dimVal')) document.getElementById('dimVal').textContent = u.wallpaperDim ?? 35;
+  if (document.getElementById('uiLockMins')) document.getElementById('uiLockMins').value = String(root.autoLockMin ?? 15);
+  applyAppSysColors();
+}
+function cyclePreset() { const o = ['tg-theme','day','night','amoled-theme']; root.ui.preset = o[(o.indexOf(root.ui.preset)+1)%o.length]; save(true); applyAppearance(); }
+function updateAppearance() { root.ui.preset = document.getElementById('uiPreset').value; root.ui.scale = document.getElementById('uiScale').value; root.ui.radius = document.getElementById('uiRadius').value; root.ui.compact = document.getElementById('uiCompact').checked; save(true); applyAppearance(); }
+function uploadWallpaper(ev) { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { root.ui.wallpaper = r.result; save(true); applyAppearance(); toast('Wallpaper set'); }; r.readAsDataURL(f); }
+function setWallpaperUrl(url) { root.ui.wallpaper = url.trim(); save(true); applyAppearance(); }
+function clearWallpaper() { root.ui.wallpaper = ''; document.getElementById('wallpaperUrl').value = ''; save(true); applyAppearance(); }
+function setWallpaperDim(v) { root.ui.wallpaperDim = Number(v); save(true); applyAppearance(); }
+
+function updateSessionTimerSetting() { const mins = Number(document.getElementById('uiLockMins').value) || 0; root.autoLockMin = mins; root.expiresAt = mins ? Date.now() + mins * 60000 : 0; save(true); toast(mins ? `Auto-lock ${mins}m` : 'Persistent'); }
+function touchSession() { if (!currentSession.role) return; const mins = Number(root.autoLockMin) || 0; if (mins > 0) root.expiresAt = Date.now() + mins * 60000; }
+setInterval(() => {
+  const d = new Date(), c = document.getElementById('liveClock'); if (c) c.textContent = d.toLocaleTimeString('en-GB', { timeZone: 'Asia/Dhaka' });
+  const p = document.getElementById('sessionTimerPill'); if (!currentSession.role) { if (p) p.textContent = 'LOCKED'; return; }
+  const mins = Number(root.autoLockMin) || 0; if (!mins) { if (p) p.textContent = 'PERSISTENT'; return; }
+  const rem = Math.max(0, Math.floor(((root.expiresAt || 0) - Date.now()) / 1000));
+  if (p) p.textContent = `${Math.floor(rem / 60)}m ${rem % 60}s`; if (rem <= 0) logoutApp(true);
+}, 1000);
+['click','keydown','touchstart'].forEach(ev => document.addEventListener(ev, touchSession, { passive: true }));
+
+function setLoginRole(role) { document.getElementById('roleAdminBtn').classList.toggle('active', role === 'admin'); document.getElementById('roleViewerBtn').classList.toggle('active', role === 'viewer'); document.getElementById('adminLoginBox').classList.toggle('hidden', role !== 'admin'); document.getElementById('viewerLoginBox').classList.toggle('hidden', role !== 'viewer'); document.getElementById('lockErr').textContent = ''; }
+function isValidGmail(email) { return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email.trim()); }
+function initLock() {
+  save(true);
+  applyAppearance(); applyLang();
+  const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+  const mins = Number(root.autoLockMin) || 0;
+  const validTime = !mins || (root.expiresAt && Date.now() < root.expiresAt);
+  if (s && validTime) {
+    if (s.role === 'admin' && root.token && s.token === root.token) { currentSession = { role: 'admin', user: { email: root.adminEmail } }; openApp(false); return; }
+    if (s.role === 'editor') { const ed = (root.editors || []).find(e => e.email === s.email); if (ed) { currentSession = { role: 'editor', user: ed }; openApp(false); return; } }
+    if (s.role === 'viewer') { const v = (root.viewers || []).find(x => x.code === s.code); if (v) { currentSession = { role: 'viewer', user: v }; openApp(false); return; } }
+  }
+  document.getElementById('lockTitle').textContent = root.adminEmail ? 'Admin / Editor Login' : 'Setup Admin Gmail';
+  document.getElementById('lockDesc').textContent = root.adminEmail ? `Admin: ${root.adminEmail}` : 'Gmail required to set Admin';
+  if (root.adminEmail) document.getElementById('adminEmailInput').value = root.adminEmail;
+}
+async function unlockOrSetupAdmin() {
+  const email = document.getElementById('adminEmailInput').value.trim().toLowerCase(), pass = document.getElementById('lockPass').value, err = document.getElementById('lockErr');
+  if (!isValidGmail(email)) { err.textContent = 'Valid @gmail.com required.'; return; }
+  if (!pass || pass.length < 4) { err.textContent = 'Password min 4 chars.'; return; }
+  const h = await sha256(pass);
+  if (!root.adminEmail) { root.adminEmail = email; root.passHash = h; root.token = crypto.randomUUID(); currentSession = { role: 'admin', user: { email } }; audit(`Admin registered (${email})`); }
+  else if (email === root.adminEmail) { if (h !== root.passHash) { err.textContent = 'Wrong Admin password.'; return; } if (!root.token) root.token = crypto.randomUUID(); currentSession = { role: 'admin', user: { email } }; audit('Admin logged in'); }
+  else { const ed = (root.editors || []).find(e => e.email.toLowerCase() === email && e.active !== false); if (!ed || ed.passHash !== h) { err.textContent = 'Editor Gmail not approved or wrong password.'; return; } currentSession = { role: 'editor', user: ed }; audit(`Editor login (${email})`); }
+  const mins = Number(document.getElementById('loginLockMins').value) || 0; root.autoLockMin = mins; root.expiresAt = mins ? Date.now() + mins * 60000 : 0;
+  if (document.getElementById('stayLoggedIn').checked) localStorage.setItem(SESSION_KEY, JSON.stringify({ role: currentSession.role, email, token: root.token })); else localStorage.removeItem(SESSION_KEY);
+  err.textContent = ''; save(true); openApp(true);
+}
+async function loginViewer() {
+  const code = document.getElementById('viewerCodeInput').value.trim().toUpperCase(), pin = document.getElementById('viewerPinInput').value.trim(), err = document.getElementById('lockErr');
+  const v = (root.viewers || []).find(x => x.code.toUpperCase() === code); if (!v) { err.textContent = 'Code not found.'; return; }
+  if (await sha256(pin) !== v.pinHash) { err.textContent = 'Wrong PIN.'; return; }
+  currentSession = { role: 'viewer', user: v }; const mins = Number(root.autoLockMin) || 0; root.autoLockMin = mins; root.expiresAt = mins ? Date.now() + mins * 60000 : 0;
+  localStorage.setItem(SESSION_KEY, JSON.stringify({ role: 'viewer', code: v.code })); err.textContent = ''; audit(`Viewer login (${v.name})`); save(true); openApp(true);
+}
+function openApp(showToast) { document.getElementById('lockScreen').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); document.getElementById('txDate').value = todayBD(); document.getElementById('cloudUrl').value = root.cloudUrls?.[cloudKey()] || ''; applyRolePermissions(); renderAll(); if (showToast) toast(`${currentSession.role.toUpperCase()} Unlocked`); }
+function logoutApp(auto = false) { if (currentSession.role) audit(auto ? 'Auto-locked' : 'Logged out'); save(true); localStorage.removeItem(SESSION_KEY); currentSession = { role: null, user: null }; document.getElementById('app').classList.add('hidden'); document.getElementById('lockScreen').classList.remove('hidden'); document.getElementById('lockPass').value = ''; initLock(); }
+
+async function createEditor() { if (currentSession.role !== 'admin') return; const name = document.getElementById('eName').value.trim(), email = document.getElementById('eGmail').value.trim().toLowerCase(), pass = document.getElementById('ePass').value; if (!name || !isValidGmail(email) || pass.length < 4) return alert('Name, @gmail.com, 4+ char pass required.'); root.editors.unshift({ id: 'ED-' + Date.now(), name, email, passHash: await sha256(pass), active: true }); audit(`Added editor ${email}`); save(); toast('Editor added'); }
+function deleteEditor(id) { root.editors = root.editors.filter(e => e.id !== id); save(); }
+async function createViewer() { if (currentSession.role !== 'admin') return; const name = document.getElementById('vName').value.trim(), code = (document.getElementById('vCode').value.trim() || ('VR-VIEW-' + Math.floor(1000 + Math.random() * 9000))).toUpperCase(), pin = document.getElementById('vPin').value.trim(); if (!name || !/^\d{4,8}$/.test(pin)) return alert('Name & 4-8 digit PIN required.'); root.viewers.unshift({ id: 'VW-' + Date.now(), name, code, pinMasked: '*'.repeat(pin.length), pinHash: await sha256(pin), promotedToEditor: false, partyFilter: document.getElementById('vPartyFilter').value.trim(), perms: { showKpi: document.getElementById('vShowKpi').checked, showParties: document.getElementById('vShowParties').checked, showRate: document.getElementById('vShowRate').checked, showNote: document.getElementById('vShowNote').checked, showAudit: document.getElementById('vShowAudit').checked, allowReq: document.getElementById('vAllowReq').checked, allowCsv: document.getElementById('vAllowCsv').checked } }); audit(`Created viewer ${name}`); save(); toast('Viewer created'); }
+function deleteViewer(id) { root.viewers = root.viewers.filter(v => v.id !== id); save(); }
+
+function applyRolePermissions() {
+  const role = currentSession.role, isWriter = role === 'admin' || role === 'editor', perms = currentSession.user?.perms || {};
+  document.querySelectorAll('#appLauncher .app-icon').forEach(el => {
+    const tab = el.getAttribute('data-tab');
+    const cfg = root.appSys[tab] || DEFAULT_APP_SYS[tab];
+    el.classList.toggle('hidden', !(cfg ? cfg.roles.includes(role) : role === 'admin'));
+  });
+  document.querySelectorAll('.writer-only').forEach(el => el.classList.toggle('hidden', !isWriter));
+  document.querySelectorAll('.viewer-only').forEach(el => el.classList.toggle('hidden', isWriter));
+  document.getElementById('roleBadge').textContent = `ROLE: ${role.toUpperCase()}`;
+  document.getElementById('storageBadge').textContent = cloudKey();
+  document.getElementById('identityMeta').textContent = role === 'viewer' ? `${currentSession.user?.name} (${currentSession.user?.code})` : `${currentSession.user?.email}`;
+  document.getElementById('kpiGrid').classList.toggle('hidden', !isWriter && !perms.showKpi);
+  document.querySelectorAll('#txHead [data-col="note"]').forEach(el => el.classList.toggle('hidden', !isWriter && !perms.showNote));
+  document.querySelectorAll('#txHead [data-col="rate"]').forEach(el => el.classList.toggle('hidden', !isWriter && !perms.showRate));
+}
+function showTab(name, btn) {
+  const cfg = root.appSys[name] || DEFAULT_APP_SYS[name];
+  if (cfg && currentSession.role && !cfg.roles.includes(currentSession.role)) return toast('Role restricted');
+  ['dash','ledger','parties','requests','team','sync','settings','audit'].forEach(t => { const s = document.getElementById('tab-' + t); if (s) s.classList.toggle('hidden', t !== name); });
+  document.querySelectorAll('#appLauncher .app-icon').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function calc() { const mode = document.getElementById('txMode').value, amt = Number(document.getElementById('txAmt').value) || 0, rate = Number(document.getElementById('txRate').value) || 1, paid = Number(document.getElementById('txPaid').value) || 0; const usdt = mode === 'U' ? amt : amt / rate, bdt = mode === 'U' ? amt * rate : amt, net = bdt - paid; return { mode, amt, rate, paid, usdt, bdt, net, status: Math.abs(net) < 0.01 ? 'SETTLED' : (net > 0 ? 'DUE' : 'CREDIT') }; }
+function renderPreview() { const c = calc(); document.getElementById('txPreview').innerHTML = `USDT <b>${c.usdt.toFixed(2)}</b> | BDT <b>৳${c.bdt.toFixed(2)}</b> | Net <b>৳${c.net.toFixed(2)} (${c.status})</b>`; }
+function requestSaveTx(forceCmd) { if (currentSession.role === 'viewer') return alert('Viewers cannot add directly.'); const party = document.getElementById('txParty').value.trim(), c = calc(); if (!party || !c.amt) return alert('Party & amount required.'); const draft = { id: 'TX-' + Date.now(), date: document.getElementById('txDate').value || todayBD(), party, type: document.getElementById('txType').value, mode: c.mode, rate: c.rate, usdt: c.usdt, bdt: c.bdt, paid: c.paid, net: c.net, status: c.status, note: document.getElementById('txNote').value.trim() }; const dup = bucket().txs.some(t => t.status !== 'VOID' && t.party.toLowerCase() === draft.party.toLowerCase() && t.date === draft.date && Math.abs(t.usdt - draft.usdt) < 0.01); if (dup || forceCmd) { pendingTxDraft = draft; document.getElementById('dupSummary').textContent = `${draft.party} | ${draft.usdt.toFixed(2)} USDT`; document.getElementById('dupCmdInput').value = ''; document.getElementById('dupModal').classList.remove('hidden'); return; } commitTx(draft); }
+function confirmDupSave() { if (document.getElementById('dupCmdInput').value.trim() !== 'SAVE_DUP_OK') return alert('Type SAVE_DUP_OK'); commitTx(pendingTxDraft); closeDupModal(); }
+function closeDupModal() { pendingTxDraft = null; document.getElementById('dupModal').classList.add('hidden'); }
+function commitTx(tx) { bucket().txs.unshift(tx); audit(`ADD ${tx.id}`); document.getElementById('txNote').value = ''; save(); toast('Saved'); }
+function voidTx(id) { const t = bucket().txs.find(x => x.id === id); if (t) { t.status = t.status === 'VOID' ? 'DUE' : 'VOID'; audit(`VOID ${id}`); save(); } }
+function deleteTx(id) { if (prompt('Type YES:') !== 'YES') return; const b = bucket(); b.txs = b.txs.filter(x => x.id !== id); audit(`DEL ${id}`); save(); }
+
+function openRequestModal(txId) { editingRequestTargetId = txId; const t = txId ? bucket().txs.find(x => x.id === txId) : null; document.getElementById('reqParty').value = t?.party || currentSession.user?.partyFilter || ''; document.getElementById('reqRate').value = t?.rate ?? 122; document.getElementById('reqUsdt').value = t?.usdt ?? 100; document.getElementById('reqPaid').value = t?.paid ?? 0; document.getElementById('reqStatus').value = t?.status || 'DUE'; document.getElementById('reqNote').value = t?.note || ''; document.getElementById('reqReason').value = ''; document.getElementById('reqModal').classList.remove('hidden'); }
+function closeReqModal() { editingRequestTargetId = null; document.getElementById('reqModal').classList.add('hidden'); }
+function openEditorRoleModal() { document.getElementById('roleReqNote').value = ''; document.getElementById('roleReqModal').classList.remove('hidden'); }
+function closeEditorRoleModal() { document.getElementById('roleReqModal').classList.add('hidden'); }
+function submitEditorRoleRequest() { bucket().requests.unshift({ id: 'ROLE-' + Date.now(), time: nowBD(), viewerCode: currentSession.user?.code, viewerName: currentSession.user?.name, reqType: 'EDITOR_ROLE', targetTxId: 'ROLE', payload: {}, reason: document.getElementById('roleReqNote').value.trim() || 'Role', status: 'PENDING' }); save(); closeEditorRoleModal(); toast('Sent'); }
+function submitEditRequest() { const party = document.getElementById('reqParty').value.trim(); if (!party) return; const rate = Number(document.getElementById('reqRate').value) || 122, usdt = Number(document.getElementById('reqUsdt').value) || 0, paid = Number(document.getElementById('reqPaid').value) || 0; bucket().requests.unshift({ id: 'REQ-' + Date.now(), time: nowBD(), viewerCode: currentSession.user?.code, viewerName: currentSession.user?.name, reqType: editingRequestTargetId ? 'EDIT_TX' : 'NEW_TX', targetTxId: editingRequestTargetId || 'NEW', payload: { party, rate, usdt, bdt: usdt * rate, paid, status: document.getElementById('reqStatus').value, note: document.getElementById('reqNote').value.trim() }, reason: document.getElementById('reqReason').value.trim() || 'Edit', status: 'PENDING' }); save(); closeReqModal(); toast('Sent'); }
+function approveRequest(id) { const b = bucket(), r = b.requests.find(x => x.id === id); if (!r || r.status !== 'PENDING') return; if (r.reqType === 'EDITOR_ROLE') { const v = root.viewers.find(x => x.code === r.viewerCode); if (v) v.promotedToEditor = true; r.status = 'APPROVED'; save(); return; } const p = r.payload, net = p.bdt - p.paid; if (r.reqType === 'EDIT_TX') { const t = b.txs.find(x => x.id === r.targetTxId); if (t) Object.assign(t, { party: p.party, rate: p.rate, usdt: p.usdt, bdt: p.bdt, paid: p.paid, net, status: p.status, note: p.note }); } else b.txs.unshift({ id: 'TX-' + Date.now(), date: todayBD(), party: p.party, type: 'Payment', mode: 'U', rate: p.rate, usdt: p.usdt, bdt: p.bdt, paid: p.paid, net, status: p.status, note: p.note }); r.status = 'APPROVED'; save(); }
+function rejectRequest(id) { const r = bucket().requests.find(x => x.id === id); if (r) { r.status = 'REJECTED'; save(); } }
+
+function getScopedTxs() { const txs = bucket().txs; if (currentSession.role === 'viewer' && currentSession.user?.partyFilter) return txs.filter(t => t.party.toLowerCase().includes(currentSession.user.partyFilter.toLowerCase())); return txs; }
+function renderTables() {
+  const isWriter = currentSession.role === 'admin' || currentSession.role === 'editor', perms = currentSession.user?.perms || {};
+  const q = (document.getElementById('searchBox').value || '').toLowerCase(), st = document.getElementById('statusFilter').value;
+  const rows = getScopedTxs().filter(t => (!q || t.party.toLowerCase().includes(q) || (t.note || '').toLowerCase().includes(q)) && (st === 'ALL' || t.status === st));
+  document.getElementById('txCount').textContent = rows.length;
+  document.getElementById('txBody').innerHTML = rows.map(t => `<tr class="${t.status === 'VOID' ? 'VOID' : ''}"><td>${t.date.slice(5)}</td><td>${t.party}</td><td class="${!isWriter && !perms.showRate ? 'hidden' : ''}">${Number(t.rate).toFixed(0)}</td><td>${t.usdt.toFixed(1)}</td><td>৳${t.bdt.toFixed(0)}</td><td><b>৳${t.net.toFixed(0)}</b></td><td class="${!isWriter && !perms.showNote ? 'hidden' : ''}">${t.note || '-'}</td><td><span class="badge ${t.status}">${t.status}</span></td><td style="white-space:nowrap;">${isWriter ? `<button class="sec" style="padding:2px 6px;font-size:10px;" onclick="voidTx('${t.id}')">V</button> <button class="bad" style="padding:2px 6px;font-size:10px;" onclick="deleteTx('${t.id}')">X</button>` : `<button class="warn" style="padding:2px 6px;font-size:10px;" onclick="openRequestModal('${t.id}')">Req</button>`}</td></tr>`).join('') || '<tr><td colspan="9" class="muted" style="text-align:center;">Empty</td></tr>';
+}
+function renderAll() {
+  applyAppearance(); applyLang(); applyRolePermissions(); renderAppSystemList();
+  const b = bucket();
+  const active = getScopedTxs().filter(t => t.status !== 'VOID');
+  document.getElementById('kpiUsdt').textContent = active.reduce((s, t) => s + t.usdt, 0).toFixed(2);
+  document.getElementById('kpiBdt').textContent = '৳' + active.reduce((s, t) => s + t.bdt, 0).toFixed(2);
+  document.getElementById('kpiPaid').textContent = '৳' + active.reduce((s, t) => s + t.paid, 0).toFixed(2);
+  document.getElementById('kpiDue').textContent = '৳' + active.reduce((s, t) => s + Math.max(0, t.net), 0).toFixed(2);
+  renderTables(); renderPreview();
+  const map = {}; active.forEach(t => { map[t.party] = map[t.party] || { n: 0, u: 0, b: 0, net: 0 }; const m = map[t.party]; m.n++; m.u += t.usdt; m.b += t.bdt; m.net += t.net; });
+  document.getElementById('partyBody').innerHTML = Object.entries(map).map(([k, m]) => `<tr><td>${k}</td><td>${m.n}</td><td>${m.u.toFixed(1)}</td><td>৳${m.b.toFixed(0)}</td><td><b>৳${m.net.toFixed(0)}</b></td></tr>`).join('') || '<tr><td colspan="5" class="muted">Empty</td></tr>';
+  const isAdmin = currentSession.role === 'admin', list = isAdmin ? b.requests : b.requests.filter(r => r.viewerCode === currentSession.user?.code);
+  document.getElementById('reqCountBadge').textContent = `REQ: ${b.requests.filter(r => r.status === 'PENDING').length}`;
+  document.getElementById('reqBody').innerHTML = list.map(r => `<tr><td>${r.viewerName || r.viewerCode}</td><td>${r.reqType}</td><td>${r.payload?.party || 'Role'}</td><td><span class="badge ${r.status}">${r.status}</span></td><td>${isAdmin && r.status === 'PENDING' ? `<button class="primary" style="padding:2px 6px;font-size:10px;" onclick="approveRequest('${r.id}')">OK</button> <button class="bad" style="padding:2px 6px;font-size:10px;" onclick="rejectRequest('${r.id}')">No</button>` : '-'}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Empty</td></tr>';
+  document.getElementById('editorBody').innerHTML = (root.editors || []).map(e => `<tr><td>${e.name}</td><td>${e.email}</td><td><button class="bad" style="padding:2px 6px;font-size:10px;" onclick="deleteEditor('${e.id}')">X</button></td></tr>`).join('') || '<tr><td colspan="3" class="muted">None</td></tr>';
+  document.getElementById('viewerBody').innerHTML = (root.viewers || []).map(v => `<tr><td>${v.name}</td><td><code>${v.code}</code></td><td>${v.pinMasked}</td><td><button class="bad" style="padding:2px 6px;font-size:10px;" onclick="deleteViewer('${v.id}')">X</button></td></tr>`).join('') || '<tr><td colspan="4" class="muted">None</td></tr>';
+  document.getElementById('auditBody').innerHTML = (b.audits || []).map(a => `<tr><td>${a}</td></tr>`).join('');
+}
+
+function exportJson() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(root, null, 2)], { type: 'application/json' })); a.download = 'VEVO_RASEL_BACKUP.json'; a.click(); }
+async function exportEncrypted() { const pass = document.getElementById('sharePass').value; if (pass.length < 4) return alert('4+ chars'); const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)); const key = await deriveKey(pass, salt); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(root))); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ v: 1, salt: btoa(String.fromCharCode(...salt)), iv: btoa(String.fromCharCode(...iv)), data: btoa(String.fromCharCode(...new Uint8Array(ct))) }, null, 2)], { type: 'application/json' })); a.download = `VEVO_RASEL_${Date.now()}.enc.json`; a.click(); }
+async function importEncrypted(ev) { const f = ev.target.files[0]; if (!f) return; const pass = prompt('Password:'); if (!pass) return; try { const pkg = JSON.parse(await f.text()); const key = await deriveKey(pass, Uint8Array.from(atob(pkg.salt), c => c.charCodeAt(0))); const plain = JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: Uint8Array.from(atob(pkg.iv), c => c.charCodeAt(0)) }, key, Uint8Array.from(atob(pkg.data), c => c.charCodeAt(0))))); root = Object.assign(structuredClone(SEED_ROOT), plain); save(); toast('Imported'); } catch { alert('Invalid file'); } }
+function exportCsv() { if (currentSession.role === 'viewer' && !currentSession.user?.perms?.allowCsv) return alert('CSV disabled'); const cols = ['id','date','party','type','mode','rate','usdt','bdt','paid','net','status','note']; const csv = [cols.join(',')].concat(getScopedTxs().map(t => cols.map(c => JSON.stringify(t[c] ?? '')).join(','))).join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = cloudKey() + '.csv'; a.click(); }
+async function pushCloud() { const url = document.getElementById('cloudUrl').value.trim(); if (!url) return; root.cloudUrls[cloudKey()] = url; save(true); await fetch(url, { method: 'POST', body: JSON.stringify({ action: 'push', key: cloudKey(), root }) }); toast('Pushed'); }
+async function pullCloud() { const url = document.getElementById('cloudUrl').value.trim(); if (!url) return; root.cloudUrls[cloudKey()] = url; save(true); const d = await (await fetch(`${url}?action=pull&key=${encodeURIComponent(cloudKey())}`)).json(); if (d.dataByKey || d.txs) { root = Object.assign(structuredClone(SEED_ROOT), d); save(); toast('Pulled'); } }
+
+initLock();
+</script>
+</body>
+</html>
